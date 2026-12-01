@@ -25,5 +25,8 @@ endfunction()
 add_executable(extract src/extract.cpp)
 configure_target(extract)
 
+add_executable(eda_dev src/eda_dev.cpp)
+configure_target(eda_dev)
+
 add_executable(segment src/segment.cpp)
 configure_target(segment)

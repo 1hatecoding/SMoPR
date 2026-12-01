@@ -43,6 +43,7 @@ Evaluated with a strict **chronological 70/30 split** (`30` Dev frames `frame_00
 ├── CMakeLists.txt           # C++17 build configuration (no OpenCV required)
 ├── src/
 │   ├── extract.cpp          # ROI frame extractor (ffmpeg wrapper)
+│   ├── eda_dev.cpp          # Dev-set CIE L*a*b* EDA (calibrates RoadLabPrior)
 │   └── segment.cpp          # M1, M2, M3a, M3b implementations + benchmark & ablation runner
 ├── third_party/             # stb_image.h & stb_image_write.h (public domain)
 ├── raw_video/               # Place source video here (ignored by git)
@@ -63,6 +64,9 @@ Requires **CMake >= 3.16** and any **C++17** compiler (`g++`, `clang++`, or MSVC
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
+
+# Reproduce Dev-set CIE L*a*b* prior calibration (Road vs Dashboard vs Background)
+./build/eda_dev
 
 # Run full Dev/Test benchmark (writes overlays + output/metrics.csv)
 ./build/segment
