@@ -1,0 +1,24 @@
+# Build artifacts
+build/
+*.exe
+*.obj
+*.o
+
+# Large raw video files (GitHub 100 MB limit; keep folder via .gitkeep)
+raw_video/*
+!raw_video/.gitkeep
+
+# Per-frame generated masks & overlays (reproducible via ./build/segment)
+output/*.png
+
+# Keep benchmark CSVs and report figures
+!output/metrics.csv
+!output/ablation.csv
+!output/figures/
+!output/figures/*.png
+
+# IDE / OS junk
+*.zip
+.vscode/
+.DS_Store
+Thumbs.db
