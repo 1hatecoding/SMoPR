@@ -1,0 +1,10 @@
+stage,experiment,architecture,params_M,eval_domain,mIoU,std_IoU,mDice,Precision,Recall,ms_per_frame
+Stage1_CamVid,E1_ResUNet_BCE_NoAug,ResUNet (CNN),3.2,CamVid_Test,0.86544,0.09666,0.92481,0.90558,0.9514,17.58806
+Stage1_CamVid,E2_ResAttnUNet_BCE_NoAug,ResAttnUNet (CNN),2.43,CamVid_Test,0.878,0.09002,0.9324,0.92928,0.94241,19.0318
+Stage1_CamVid,E3_ResAttnUNet_BCEDice_Aug,ResAttnUNet (CNN),2.43,CamVid_Test,0.87827,0.08698,0.93278,0.91522,0.95503,16.82132
+Stage1_CamVid,E4_SegFormerB0_BCEDice_Aug,SegFormer-B0 (ViT),3.71,CamVid_Test,0.91977,0.06821,0.95679,0.94886,0.96779,16.82701
+Stage2_ZeroShot,Z1_ResAttnUNet_ZeroShot,ResAttnUNet (CNN),2.43,POV_Test13,0.09115,0.13883,0.14323,0.22716,0.1177,34.65637
+Stage2_ZeroShot,Z2_SegFormerB0_ZeroShot,SegFormer-B0 (ViT),3.71,POV_Test13,0.39354,0.21618,0.5266,0.54708,0.55059,21.49069
+Stage3_Adapted,A1_ResAttnUNet_POV_Adapted,ResAttnUNet (CNN),2.43,POV_Test13,0.88997,0.04543,0.94115,0.92753,0.95779,12.76547
+Stage3_Adapted,A2_SegFormerB0_POV_FrozenEnc,SegFormer-B0 (ViT),3.71,POV_Test13,0.87116,0.04108,0.93062,0.94566,0.91684,12.49176
+Stage3_Adapted,A3_SegFormerB0_POV_FullFT,SegFormer-B0 (ViT),3.71,POV_Test13,0.90194,0.02566,0.94825,0.94182,0.95575,14.93387

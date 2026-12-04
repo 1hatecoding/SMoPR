@@ -17,8 +17,24 @@ output/*.png
 !output/figures/
 !output/figures/*.png
 
+# Lab 3 large datasets, model weights, and per-frame overlays
+lab3_neural_cv/data/
+lab3_neural_cv/checkpoints/
+lab3_neural_cv/output/pov_overlays/
+lab3_neural_cv/output/camvid_overlays/
+__pycache__/
+*.pyc
+
 # IDE / OS junk
 *.zip
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Lab 3 large datasets, model weights, and per-frame overlays (reproducible via train_eval.py)
+lab3_neural_cv/data/camvid_repo/
+lab3_neural_cv/checkpoints/
+lab3_neural_cv/output/camvid_overlays/
+lab3_neural_cv/output/pov_overlays/
+__pycache__/
+*.pyc
