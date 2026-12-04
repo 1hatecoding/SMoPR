@@ -1,4 +1,8 @@
-# Road Surface Segmentation (Pure C++17)
+# Road Surface Segmentation & Sequence Labeling (Pure C++17)
+
+> **Course Repository (SMoPR — Structural Pattern Recognition Methods, Anton Habuniia, FI-51mn)**
+> - **Lab 1 (this directory):** Road Surface Segmentation (`M1` RGB K-Means, `M2` 6D Lab+XY+Texture K-Means++, `M3` SLIC Superpixels + Mahalanobis RAG Region Growing) — `0.8805 mIoU` (`0.8621` Test).
+> - **Lab 2 ([`lab2_sequences/`](lab2_sequences/)):** Driver Road-Attention Sequence Labeling (`671` timesteps @ `5 FPS`, `M1` Gaussian NB, `M2` Causal Window Softmax + Median, `M3` Gaussian HMM + Viterbi / Causal Forward / Full-Cov Cholesky) — `0.8625` Test Macro-F1, `90.84%` Acc, `1.000` Edit Score.
 
 From-scratch implementation and comparative evaluation of classical clustering and superpixel segmentation algorithms for binary road asphalt segmentation on first-person (POV) mountain-road driving footage.
 
