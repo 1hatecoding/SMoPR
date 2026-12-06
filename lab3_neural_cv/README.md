@@ -42,28 +42,59 @@ Comparative study of modern neural Computer Vision architectures (**Custom Resid
 
 ---
 
+## Supplementary Experiment: Training From Scratch on 24 POV Frames (`fig_4_dodatkovo.png`)
+
+To test whether CamVid pretraining is truly necessary (and expose **Shortcut Learning** on a single-drive static-cabin POV dataset), we added two from-scratch baselines trained **strictly on the 24 POV Train frames (`6` Val for checkpoint selection)**:
+
+1. **`S0` — Bare-Bones Pure C++17 MLP** ([barebones_mlp.cpp](cpp_scratch/barebones_mlp.cpp)): **zero ML libraries**, manual forward pass, analytic backpropagation, BCE-with-logits loss, and AdamW (`4,033` params: `3×3` RGB patch + `(x, y)` → `64 → 32 → 1`, trained in `42.15 s` on CPU).
+2. **`E0b` / `E0` — PyTorch `ResAttentionUNet` From Scratch** ([scratch_ablation.py](src/scratch_ablation.py)): exact same `2.43M`-param custom CNN as `A1`, randomly initialized without CamVid pretraining (both without and with Train-only augmentations).
+
+| Model | Params | Pretraining | POV Train (24f) | POV Val (6f) | `frame_038` | POV Test (13f) | **CamVid Test (233f) — True Road Generalization** |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`S0`: Pure C++17 Bare-Bones MLP** | `4.0K` | None (Scratch) | `0.9011` | `0.7710` | `0.6937` | `0.8433 ± 0.0671` | **`0.0011`** (total collapse) |
+| **`E0b`: `ResAttnUNet` Scratch (NoAug)** | `2.43M` | None (Scratch) | `0.9488` | `0.9235` | `0.9188` | `0.9183 ± 0.0239` | **`0.0000`** (cabin memorization!) |
+| **`E0`: `ResAttnUNet` Scratch (+TrainAug)** | `2.43M` | None (Scratch) | `0.9271` | `0.9238` | `0.9422` | `0.9101 ± 0.0209` | **`0.0000`** (cabin memorization!) |
+| **`A1`: `ResAttnUNet` (CamVid → POV FT)** | `2.43M` | CamVid (`Uniform LR`) | `0.9262` | `0.9094` | `0.9207` | `0.8900 ± 0.0454` | **`0.1504`** (catastrophic forgetting) |
+| **`A3`: `SegFormer-B0` (Diff-LR FT)** | `3.71M` | ImageNet + CamVid | `0.9294` | `0.9253` | `0.9400` | **`0.9019 ± 0.0257`** | **`0.7425`** (**retains general road semantics!**) |
+
+![Scratch vs Pretrained Analysis](output/figures/fig_4_dodatkovo.png)
+
+**Key Scientific Takeaways:**
+- **Pure C++17 Bare-Bones MLP (`S0`)** overfits heavily (`0.9011` Train → `0.7710` Val, `-13.0%` gap), fails on `frame_038` glare (`0.6937`), loses to Lab 1's classical C++ SLIC+RAG (`0.8433` vs `0.8621`), and collapses to **`0.0011`** on CamVid.
+- **The Shortcut Learning Trap (`E0b`/`E0`):** A `2.43M`-param CNN trained from scratch on 24 frames from one continuous drive achieves a deceptively high `0.910–0.918` on the *same* static cabin/route — yet scores literally **`0.0000` mIoU** across all 233 unseen CamVid roads because it memorized the windshield/dashboard cutout rather than road semantics.
+- **Why Differential-LR Transfer Learning (`A3`) Wins:** Whereas uniform-LR CNN fine-tuning (`A1`) suffers catastrophic forgetting (`0.8783 → 0.1504` on CamVid), **`A3` SegFormer-B0 (`0.2×` encoder LR)** solves the POV domain (`0.9019`, `frame_038 = 0.9400`) **while preserving `0.7425` mIoU on 233 unseen CamVid roads**.
+
+---
+
 ## Project Structure
 
 ```text
 lab3_neural_cv/
+├── cpp_scratch/
+│   ├── CMakeLists.txt             # Pure C++17 build for bare-bones MLP
+│   └── barebones_mlp.cpp          # Zero-lib C++17 MLP (manual backprop + AdamW) trained on 24 POV frames
 ├── src/
-│   ├── datasets.py          # CamVid (367/101/233) & POV (24/6/13) loaders + Train-ONLY augmentations
-│   ├── losses.py            # BCE, BCE+SoftDice, Focal+Dice loss implementations
-│   ├── models.py            # Custom ResAttentionUNet (CNN+ASPP+AttnGates) & SegFormer-B0 (ViT)
-│   ├── train_eval.py        # Full 3-stage training, ablation, Zero-Shot & Few-Shot adaptation pipeline
-│   └── make_figures.py      # Generates all 3 report figures
+│   ├── datasets.py                # CamVid (367/101/233) & POV (24/6/13) loaders + Train-ONLY augmentations
+│   ├── losses.py                  # BCE, BCE+SoftDice, Focal+Dice loss implementations
+│   ├── models.py                  # Custom ResAttentionUNet (CNN+ASPP+AttnGates) & SegFormer-B0 (ViT)
+│   ├── train_eval.py              # Full 3-stage training, ablation, Zero-Shot & Few-Shot adaptation pipeline
+│   ├── scratch_ablation.py        # Supplementary ResAttnUNet from-scratch & 4-domain generalization test
+│   ├── make_figures.py            # Generates fig1..fig3
+│   └── make_fig4_dodatkovo.py     # Generates fig_4_dodatkovo.png
 └── output/
-    ├── metrics.csv          # Complete Stage 1/2/3 benchmark metrics
-    ├── history.json         # Epoch-by-epoch training & validation learning curves
-    ├── pov_per_frame.json   # Per-frame POV Test & frame_038 IoU comparison
-    └── figures/             # Publication-ready figures (fig1..fig3)
+    ├── metrics.csv                # Complete Stage 1/2/3 benchmark metrics
+    ├── history.json               # Epoch-by-epoch training & validation learning curves
+    ├── pov_per_frame.json         # Per-frame POV Test & frame_038 IoU comparison
+    ├── scratch_cpp_metrics.json   # Pure C++17 bare-bones MLP metrics & learning curves
+    ├── scratch_pytorch_metrics.json # PyTorch scratch vs pretrained 4-domain metrics
+    └── figures/                   # Publication-ready figures (fig1..fig3 + fig_4_dodatkovo)
 ```
 
 ---
 
 ## Reproduce
 
-Requires Python 3.10+, PyTorch with CUDA, `torchvision`, `transformers`, `Pillow`, `matplotlib`:
+Requires Python 3.10+, PyTorch with CUDA, `torchvision`, `transformers`, `Pillow`, `matplotlib`, and a C++17 compiler (`g++` with OpenMP):
 
 ```bash
 # 1. Clone official CamVid (701 frames) into lab3_neural_cv/data/camvid_repo/CamVid
@@ -73,8 +104,14 @@ git -C lab3_neural_cv/data/camvid_repo sparse-checkout set CamVid
 # 2. Run full Stage 1 (CamVid) -> Stage 2 (Zero-Shot) -> Stage 3 (Few-Shot POV) pipeline
 python lab3_neural_cv/src/train_eval.py --camvid-epochs 20 --pov-epochs 25 --batch-size 8
 
-# 3. Generate figures
+# 3. Generate main figures (fig1..fig3)
 python lab3_neural_cv/src/make_figures.py
+
+# 4. Run supplementary scratch baselines (Pure C++17 MLP + PyTorch ResAttnUNet) & fig_4_dodatkovo
+g++ -std=c++17 -O3 -march=native -fopenmp lab3_neural_cv/cpp_scratch/barebones_mlp.cpp -o lab3_neural_cv/cpp_scratch/build/barebones_mlp
+./lab3_neural_cv/cpp_scratch/build/barebones_mlp .
+python lab3_neural_cv/src/scratch_ablation.py
+python lab3_neural_cv/src/make_fig4_dodatkovo.py
 ```
 
 ---
