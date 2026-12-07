@@ -1,0 +1,5 @@
+id,label,dry_0_10s_entropy,rain_10_35s_entropy,storm_35_60s_entropy,dry_0_10s_temp_iou,rain_10_35s_temp_iou,storm_35_60s_temp_iou,overall_temp_iou,dry_0_10s_aug_pct,rain_10_60s_aug_pct,mean_road_pct,dry_pov_after_mIoU,dry_pov_delta,dry_f038_after_IoU,camvid_after_mIoU,camvid_delta,ms_per_frame
+A3_Source_Only,A3 Source-Only (Frozen Dry Model),0.03989,0.03624,0.03945,0.75143,0.65479,0.60946,0.65154,0.0,0.0,11.73,0.90194,0.0,0.93999,0.74244,0.0,35.57
+TENT,"TENT (ICLR 2021, Norm-only, lr=1e-3)",0.02332,0.01595,0.01221,0.77268,0.6657,0.67731,0.68805,0.0,0.0,13.41,0.89864,-0.0033,0.89006,0.66735,-0.07509,54.3
+CoTTA_Full,"CoTTA Full (CVPR 2022, a=0.99, p=0.01, AugAvg)",0.04334,0.04431,0.04986,0.76031,0.65319,0.65662,0.67212,50.0,35.9,12.57,0.90127,-0.00067,0.92919,0.66403,-0.07841,168.04
+CoTTA_NoRestore,Ablation: CoTTA w/o Restore (p=0.0),0.04342,0.04516,0.05409,0.76049,0.663,0.65998,0.67765,50.0,35.9,12.84,0.89344,-0.0085,0.91384,0.34827,-0.39417,129.94

@@ -28,6 +28,13 @@ lab3_neural_cv/output/*.mp4
 lab4_optimization/models/
 lab4_optimization/output/vis_masks/
 lab4_optimization/output/*.mp4
+
+# Lab 5 extracted video frames, temporary preview/masks, and rendered demo videos
+lab5_reproducibility/output/rain_frames_5fps/
+lab5_reproducibility/output/preview/
+lab5_reproducibility/output/vis_exp1/
+lab5_reproducibility/output/*.npz
+lab5_reproducibility/output/*.mp4
 __pycache__/
 *.pyc
 

@@ -1,0 +1,8 @@
+id,label,gaussian_noise_mIoU,motion_blur_mIoU,rain_dark_mIoU,heavy_fog_mIoU,mean_corrupted_mIoU,clean_after_mIoU,clean_forgetting_delta,aug_trigger_pct,ms_per_frame,elapsed_s
+Source_Only,Source-Only (E4 Frozen),0.62947,0.69454,0.72636,0.46422,0.62865,0.91978,0.0,0.0,30.77,28.7
+TENT,"TENT (ICLR 2021, Norm-only, lr=1e-3)",0.68013,0.69295,0.57196,0.56806,0.62827,0.63986,-0.27992,0.0,47.83,44.6
+CoTTA_Full,"CoTTA Full (CVPR 2022, a=0.99, p=0.01, AugAvg)",0.71901,0.80133,0.68685,0.56516,0.69309,0.91506,-0.00472,99.68,229.85,214.2
+CoTTA_Alpha0999,"CoTTA Paper-Alpha (a=0.999, p=0.01, AugAvg)",0.71915,0.7185,0.75409,0.56471,0.68911,0.92315,0.00337,99.68,229.14,213.6
+CoTTA_NoRestore,Ablation: CoTTA w/o Stochastic Restore (p=0.0),0.71821,0.74603,0.58716,0.50718,0.63965,0.86665,-0.05313,99.68,185.07,172.5
+CoTTA_NoAugAvg,Ablation: CoTTA w/o Aug-Averaging (1-view),0.58468,0.6791,0.69322,0.47208,0.60727,0.90313,-0.01665,0.0,149.83,139.6
+CoTTA_HighLR,"Sensitivity: CoTTA High-LR (lr=5e-4, 5x)",0.0189,0.0,0.0,0.0,0.00473,0.05088,-0.8689,99.68,236.92,220.8
