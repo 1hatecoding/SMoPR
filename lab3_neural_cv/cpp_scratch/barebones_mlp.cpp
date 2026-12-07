@@ -407,7 +407,9 @@ static void write_summary_json(std::ostream& os, const DomainSummary& s, bool in
 }
 
 int main(int argc, char** argv) {
-    fs::path project_root = (argc > 1) ? fs::path(argv[1]) : fs::current_path();
+    bool video_mode = (argc >= 5 && std::string(argv[1]) == "--video-masks");
+    fs::path project_root = video_mode ? fs::path(argv[2])
+                                       : ((argc > 1) ? fs::path(argv[1]) : fs::current_path());
     fs::path frames_dir = project_root / "frames";
     fs::path masks_dir = project_root / "masks_gt";
     fs::path lab3_out = project_root / "lab3_neural_cv" / "output";
@@ -501,11 +503,14 @@ int main(int argc, char** argv) {
         }
 
         const double avg_loss = loss_acc / std::max(1, n_batches);
-        DomainSummary tr_eval = evaluate_dataset(model, pov_train);
         DomainSummary va_eval = evaluate_dataset(model, pov_val);
+        double tr_iou = 0.0;
+        if (!video_mode) {
+            tr_iou = evaluate_dataset(model, pov_train).mIoU;
+        }
 
         hist_loss.push_back(avg_loss);
-        hist_train_iou.push_back(tr_eval.mIoU);
+        hist_train_iou.push_back(tr_iou);
         hist_val_iou.push_back(va_eval.mIoU);
 
         if (va_eval.mIoU > best_val_iou) {
@@ -517,7 +522,7 @@ int main(int argc, char** argv) {
         if (ep == 1 || ep % 5 == 0 || ep == EPOCHS) {
             std::cout << "  Epoch " << std::setw(2) << ep << "/" << EPOCHS
                       << " | loss=" << std::fixed << std::setprecision(4) << avg_loss
-                      << " | train_mIoU=" << tr_eval.mIoU
+                      << " | train_mIoU=" << tr_iou
                       << " | val_mIoU=" << va_eval.mIoU
                       << " (best=" << best_val_iou << " @ep" << best_epoch << ")\n";
         }
@@ -525,6 +530,59 @@ int main(int argc, char** argv) {
     auto t_train_end = std::chrono::steady_clock::now();
     const double train_sec = std::chrono::duration<double>(t_train_end - t_train_start).count();
     std::cout << "Training finished in " << std::fixed << std::setprecision(2) << train_sec << " s.\n";
+
+    // Optional fast video-mask dump mode (512x256 raw RGB24 -> bit-packed binary masks)
+    if (video_mode) {
+        const fs::path in_bin = argv[3];
+        const fs::path out_bin = argv[4];
+        constexpr int VW = 512;
+        constexpr int VH = 256;
+        constexpr size_t FRAME_RGB = static_cast<size_t>(VW) * VH * 3;
+        constexpr size_t PACKED = (static_cast<size_t>(VW) * VH) / 8;
+        constexpr int CHUNK = 32;
+
+        std::ifstream ifs(in_bin, std::ios::binary);
+        if (!ifs) { std::cerr << "Failed to open video raw RGB: " << in_bin << "\n"; return 1; }
+        std::ofstream ofs(out_bin, std::ios::binary);
+
+        std::vector<ImageRGB> imgs(CHUNK);
+        for (auto& im : imgs) { im.w = VW; im.h = VH; im.rgb.resize(FRAME_RGB); }
+        std::vector<std::vector<uint8_t>> packed(CHUNK, std::vector<uint8_t>(PACKED, 0));
+
+        auto tv0 = std::chrono::steady_clock::now();
+        int total_f = 0;
+        while (true) {
+            int n_read = 0;
+            for (int i = 0; i < CHUNK; ++i) {
+                ifs.read(reinterpret_cast<char*>(imgs[i].rgb.data()), FRAME_RGB);
+                if (static_cast<size_t>(ifs.gcount()) == FRAME_RGB) ++n_read;
+                else break;
+            }
+            if (n_read == 0) break;
+
+            #pragma omp parallel for schedule(dynamic)
+            for (int i = 0; i < n_read; ++i) {
+                std::fill(packed[i].begin(), packed[i].end(), 0);
+                for (int y = 0; y < VH; ++y) {
+                    for (int x = 0; x < VW; ++x) {
+                        if (best_model.predict_pixel_prob(imgs[i], x, y) >= 0.5f) {
+                            const int p = y * VW + x;
+                            packed[i][p >> 3] |= static_cast<uint8_t>(1u << (p & 7));
+                        }
+                    }
+                }
+            }
+            for (int i = 0; i < n_read; ++i) {
+                ofs.write(reinterpret_cast<const char*>(packed[i].data()), PACKED);
+            }
+            total_f += n_read;
+        }
+        const double vsec = std::chrono::duration<double>(std::chrono::steady_clock::now() - tv0).count();
+        std::cout << "S0 C++17 MLP segmented " << total_f << " video frames (512x256) in "
+                  << std::fixed << std::setprecision(2) << vsec << " s ("
+                  << (vsec * 1000.0 / std::max(1, total_f)) << " ms/f parallel CPU)\n";
+        return 0;
+    }
 
     // 4. Final evaluation with best Val checkpoint
     DomainSummary res_train = evaluate_dataset(best_model, pov_train);

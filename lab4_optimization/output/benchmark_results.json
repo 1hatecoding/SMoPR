@@ -1,0 +1,1107 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "cpu_logical_cores": 16,
+    "ort_intra_threads": 8,
+    "onnx_version": "1.23.2",
+    "onnxruntime_version": "1.32.0",
+    "torch_version": "2.7.1+cu118"
+  },
+  "best_static_id": "O4d_INT8_Static_MinMax_Mixed48",
+  "models": {
+    "B0_PyTorch_FP32_CPU": {
+      "id": "B0_PyTorch_FP32_CPU",
+      "label": "PyTorch FP32 (CPU Baseline)",
+      "backend": "PyTorch",
+      "precision": "FP32",
+      "device": "CPU",
+      "calibration": "None",
+      "params_M": 3.71,
+      "size_MB": 14.25,
+      "POV_mIoU": 0.90193,
+      "POV_std": 0.02568,
+      "POV_mDice": 0.94825,
+      "frame_038_IoU": 0.93999,
+      "CamVid_mIoU": 0.74243,
+      "CamVid_rep_IoU": 0.80398,
+      "P50_ms": 114.963,
+      "P95_ms": 150.649,
+      "P99_ms": 188.891,
+      "FPS": 8.7,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.92524,
+          "dice": 0.96117,
+          "precision": 0.9723,
+          "recall": 0.9503
+        },
+        "frame_041.png": {
+          "iou": 0.89799,
+          "dice": 0.94625,
+          "precision": 0.9742,
+          "recall": 0.91987
+        },
+        "frame_042.png": {
+          "iou": 0.92839,
+          "dice": 0.96287,
+          "precision": 0.97631,
+          "recall": 0.94979
+        },
+        "frame_043.png": {
+          "iou": 0.93526,
+          "dice": 0.96655,
+          "precision": 0.99602,
+          "recall": 0.93877
+        },
+        "frame_045.png": {
+          "iou": 0.92651,
+          "dice": 0.96185,
+          "precision": 0.96044,
+          "recall": 0.96327
+        },
+        "frame_046.png": {
+          "iou": 0.84556,
+          "dice": 0.91632,
+          "precision": 0.87018,
+          "recall": 0.96762
+        },
+        "frame_047.png": {
+          "iou": 0.90542,
+          "dice": 0.95036,
+          "precision": 0.93081,
+          "recall": 0.97076
+        },
+        "frame_049.png": {
+          "iou": 0.90619,
+          "dice": 0.95079,
+          "precision": 0.94153,
+          "recall": 0.96022
+        },
+        "frame_050.png": {
+          "iou": 0.86917,
+          "dice": 0.93001,
+          "precision": 0.91081,
+          "recall": 0.95003
+        },
+        "frame_051.png": {
+          "iou": 0.91066,
+          "dice": 0.95324,
+          "precision": 0.93988,
+          "recall": 0.96699
+        },
+        "frame_052.png": {
+          "iou": 0.88986,
+          "dice": 0.94172,
+          "precision": 0.92863,
+          "recall": 0.95519
+        },
+        "frame_053.png": {
+          "iou": 0.9138,
+          "dice": 0.95496,
+          "precision": 0.93815,
+          "recall": 0.97239
+        },
+        "frame_054.png": {
+          "iou": 0.87108,
+          "dice": 0.9311,
+          "precision": 0.90417,
+          "recall": 0.95968
+        }
+      }
+    },
+    "B1_PyTorch_FP32_GPU": {
+      "id": "B1_PyTorch_FP32_GPU",
+      "label": "PyTorch FP32 (RTX 3060 GPU)",
+      "backend": "PyTorch",
+      "precision": "FP32",
+      "device": "GPU",
+      "calibration": "None",
+      "params_M": 3.71,
+      "size_MB": 14.25,
+      "POV_mIoU": 0.90193,
+      "POV_std": 0.02568,
+      "POV_mDice": 0.94825,
+      "frame_038_IoU": 0.93999,
+      "CamVid_mIoU": 0.74243,
+      "CamVid_rep_IoU": 0.80398,
+      "P50_ms": 13.033,
+      "P95_ms": 16.637,
+      "P99_ms": 20.649,
+      "FPS": 76.73,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.92524,
+          "dice": 0.96117,
+          "precision": 0.9723,
+          "recall": 0.9503
+        },
+        "frame_041.png": {
+          "iou": 0.89799,
+          "dice": 0.94625,
+          "precision": 0.9742,
+          "recall": 0.91987
+        },
+        "frame_042.png": {
+          "iou": 0.92839,
+          "dice": 0.96287,
+          "precision": 0.97631,
+          "recall": 0.94979
+        },
+        "frame_043.png": {
+          "iou": 0.93526,
+          "dice": 0.96655,
+          "precision": 0.99602,
+          "recall": 0.93877
+        },
+        "frame_045.png": {
+          "iou": 0.92651,
+          "dice": 0.96185,
+          "precision": 0.96044,
+          "recall": 0.96327
+        },
+        "frame_046.png": {
+          "iou": 0.84556,
+          "dice": 0.91632,
+          "precision": 0.87018,
+          "recall": 0.96762
+        },
+        "frame_047.png": {
+          "iou": 0.90542,
+          "dice": 0.95036,
+          "precision": 0.93081,
+          "recall": 0.97076
+        },
+        "frame_049.png": {
+          "iou": 0.90619,
+          "dice": 0.95079,
+          "precision": 0.94153,
+          "recall": 0.96022
+        },
+        "frame_050.png": {
+          "iou": 0.86917,
+          "dice": 0.93001,
+          "precision": 0.91081,
+          "recall": 0.95003
+        },
+        "frame_051.png": {
+          "iou": 0.91066,
+          "dice": 0.95324,
+          "precision": 0.93988,
+          "recall": 0.96699
+        },
+        "frame_052.png": {
+          "iou": 0.88986,
+          "dice": 0.94172,
+          "precision": 0.92863,
+          "recall": 0.95519
+        },
+        "frame_053.png": {
+          "iou": 0.9138,
+          "dice": 0.95496,
+          "precision": 0.93815,
+          "recall": 0.97239
+        },
+        "frame_054.png": {
+          "iou": 0.87108,
+          "dice": 0.9311,
+          "precision": 0.90417,
+          "recall": 0.95968
+        }
+      }
+    },
+    "B2_PyTorch_FP16_GPU": {
+      "id": "B2_PyTorch_FP16_GPU",
+      "label": "PyTorch FP16 (RTX 3060 Tensor Cores)",
+      "backend": "PyTorch",
+      "precision": "FP16",
+      "device": "GPU",
+      "calibration": "None",
+      "params_M": 3.71,
+      "size_MB": 7.15,
+      "POV_mIoU": 0.90196,
+      "POV_std": 0.02566,
+      "POV_mDice": 0.94826,
+      "frame_038_IoU": 0.94002,
+      "CamVid_mIoU": 0.74248,
+      "CamVid_rep_IoU": 0.80395,
+      "P50_ms": 14.288,
+      "P95_ms": 20.82,
+      "P99_ms": 27.851,
+      "FPS": 69.99,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.92524,
+          "dice": 0.96117,
+          "precision": 0.9723,
+          "recall": 0.9503
+        },
+        "frame_041.png": {
+          "iou": 0.89796,
+          "dice": 0.94624,
+          "precision": 0.97417,
+          "recall": 0.91987
+        },
+        "frame_042.png": {
+          "iou": 0.92835,
+          "dice": 0.96285,
+          "precision": 0.97634,
+          "recall": 0.94972
+        },
+        "frame_043.png": {
+          "iou": 0.93537,
+          "dice": 0.96661,
+          "precision": 0.99602,
+          "recall": 0.93888
+        },
+        "frame_045.png": {
+          "iou": 0.92646,
+          "dice": 0.96182,
+          "precision": 0.96039,
+          "recall": 0.96327
+        },
+        "frame_046.png": {
+          "iou": 0.84556,
+          "dice": 0.91632,
+          "precision": 0.87018,
+          "recall": 0.96762
+        },
+        "frame_047.png": {
+          "iou": 0.90554,
+          "dice": 0.95043,
+          "precision": 0.93086,
+          "recall": 0.97084
+        },
+        "frame_049.png": {
+          "iou": 0.90623,
+          "dice": 0.95081,
+          "precision": 0.94154,
+          "recall": 0.96026
+        },
+        "frame_050.png": {
+          "iou": 0.86917,
+          "dice": 0.93001,
+          "precision": 0.91081,
+          "recall": 0.95003
+        },
+        "frame_051.png": {
+          "iou": 0.91059,
+          "dice": 0.95321,
+          "precision": 0.93981,
+          "recall": 0.96699
+        },
+        "frame_052.png": {
+          "iou": 0.88983,
+          "dice": 0.9417,
+          "precision": 0.9286,
+          "recall": 0.95519
+        },
+        "frame_053.png": {
+          "iou": 0.91383,
+          "dice": 0.95498,
+          "precision": 0.93815,
+          "recall": 0.97242
+        },
+        "frame_054.png": {
+          "iou": 0.87128,
+          "dice": 0.93121,
+          "precision": 0.90433,
+          "recall": 0.95974
+        }
+      }
+    },
+    "O1_ONNX_FP32_CPU": {
+      "id": "O1_ONNX_FP32_CPU",
+      "label": "ONNX Runtime FP32 (CPU)",
+      "backend": "ONNX Runtime",
+      "precision": "FP32",
+      "device": "CPU",
+      "calibration": "None",
+      "params_M": 3.71,
+      "size_MB": 14.32,
+      "POV_mIoU": 0.90193,
+      "POV_std": 0.02568,
+      "POV_mDice": 0.94825,
+      "frame_038_IoU": 0.93999,
+      "CamVid_mIoU": 0.74244,
+      "CamVid_rep_IoU": 0.80398,
+      "P50_ms": 74.781,
+      "P95_ms": 98.194,
+      "P99_ms": 111.534,
+      "FPS": 13.37,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.92524,
+          "dice": 0.96117,
+          "precision": 0.9723,
+          "recall": 0.9503
+        },
+        "frame_041.png": {
+          "iou": 0.89799,
+          "dice": 0.94625,
+          "precision": 0.9742,
+          "recall": 0.91987
+        },
+        "frame_042.png": {
+          "iou": 0.92839,
+          "dice": 0.96287,
+          "precision": 0.97631,
+          "recall": 0.94979
+        },
+        "frame_043.png": {
+          "iou": 0.93526,
+          "dice": 0.96655,
+          "precision": 0.99602,
+          "recall": 0.93877
+        },
+        "frame_045.png": {
+          "iou": 0.92651,
+          "dice": 0.96185,
+          "precision": 0.96044,
+          "recall": 0.96327
+        },
+        "frame_046.png": {
+          "iou": 0.84556,
+          "dice": 0.91632,
+          "precision": 0.87018,
+          "recall": 0.96762
+        },
+        "frame_047.png": {
+          "iou": 0.90542,
+          "dice": 0.95036,
+          "precision": 0.93081,
+          "recall": 0.97076
+        },
+        "frame_049.png": {
+          "iou": 0.90619,
+          "dice": 0.95079,
+          "precision": 0.94153,
+          "recall": 0.96022
+        },
+        "frame_050.png": {
+          "iou": 0.86917,
+          "dice": 0.93001,
+          "precision": 0.91081,
+          "recall": 0.95003
+        },
+        "frame_051.png": {
+          "iou": 0.91066,
+          "dice": 0.95324,
+          "precision": 0.93988,
+          "recall": 0.96699
+        },
+        "frame_052.png": {
+          "iou": 0.88986,
+          "dice": 0.94172,
+          "precision": 0.92863,
+          "recall": 0.95519
+        },
+        "frame_053.png": {
+          "iou": 0.9138,
+          "dice": 0.95496,
+          "precision": 0.93815,
+          "recall": 0.97239
+        },
+        "frame_054.png": {
+          "iou": 0.87108,
+          "dice": 0.9311,
+          "precision": 0.90417,
+          "recall": 0.95968
+        }
+      }
+    },
+    "O2_ONNX_FP16_CPU": {
+      "id": "O2_ONNX_FP16_CPU",
+      "label": "ONNX Runtime FP16 (CPU)",
+      "backend": "ONNX Runtime",
+      "precision": "FP16",
+      "device": "CPU",
+      "calibration": "None",
+      "params_M": 3.71,
+      "size_MB": 7.24,
+      "POV_mIoU": 0.90192,
+      "POV_std": 0.02562,
+      "POV_mDice": 0.94824,
+      "frame_038_IoU": 0.94005,
+      "CamVid_mIoU": 0.74242,
+      "CamVid_rep_IoU": 0.80357,
+      "P50_ms": 90.68,
+      "P95_ms": 107.053,
+      "P99_ms": 112.568,
+      "FPS": 11.03,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.92516,
+          "dice": 0.96112,
+          "precision": 0.9722,
+          "recall": 0.9503
+        },
+        "frame_041.png": {
+          "iou": 0.89785,
+          "dice": 0.94618,
+          "precision": 0.97407,
+          "recall": 0.91984
+        },
+        "frame_042.png": {
+          "iou": 0.9283,
+          "dice": 0.96281,
+          "precision": 0.97624,
+          "recall": 0.94975
+        },
+        "frame_043.png": {
+          "iou": 0.93519,
+          "dice": 0.96651,
+          "precision": 0.99602,
+          "recall": 0.9387
+        },
+        "frame_045.png": {
+          "iou": 0.9264,
+          "dice": 0.9618,
+          "precision": 0.96038,
+          "recall": 0.96321
+        },
+        "frame_046.png": {
+          "iou": 0.84567,
+          "dice": 0.91638,
+          "precision": 0.8703,
+          "recall": 0.96762
+        },
+        "frame_047.png": {
+          "iou": 0.9055,
+          "dice": 0.95041,
+          "precision": 0.93089,
+          "recall": 0.97076
+        },
+        "frame_049.png": {
+          "iou": 0.90623,
+          "dice": 0.95081,
+          "precision": 0.94154,
+          "recall": 0.96026
+        },
+        "frame_050.png": {
+          "iou": 0.86917,
+          "dice": 0.93001,
+          "precision": 0.91081,
+          "recall": 0.95003
+        },
+        "frame_051.png": {
+          "iou": 0.91063,
+          "dice": 0.95323,
+          "precision": 0.93981,
+          "recall": 0.96703
+        },
+        "frame_052.png": {
+          "iou": 0.88983,
+          "dice": 0.9417,
+          "precision": 0.9286,
+          "recall": 0.95519
+        },
+        "frame_053.png": {
+          "iou": 0.91383,
+          "dice": 0.95498,
+          "precision": 0.93815,
+          "recall": 0.97242
+        },
+        "frame_054.png": {
+          "iou": 0.87118,
+          "dice": 0.93115,
+          "precision": 0.90427,
+          "recall": 0.95968
+        }
+      }
+    },
+    "O3_ONNX_INT8_Dynamic": {
+      "id": "O3_ONNX_INT8_Dynamic",
+      "label": "ONNX INT8 Dynamic (MatMul/Gemm)",
+      "backend": "ONNX Runtime",
+      "precision": "INT8-Dyn",
+      "device": "CPU",
+      "calibration": "None (Dynamic)",
+      "params_M": 3.71,
+      "size_MB": 7.44,
+      "POV_mIoU": 0.90022,
+      "POV_std": 0.0252,
+      "POV_mDice": 0.9473,
+      "frame_038_IoU": 0.94215,
+      "CamVid_mIoU": 0.74426,
+      "CamVid_rep_IoU": 0.81435,
+      "P50_ms": 61.886,
+      "P95_ms": 78.282,
+      "P99_ms": 91.076,
+      "FPS": 16.16,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.92265,
+          "dice": 0.95977,
+          "precision": 0.97075,
+          "recall": 0.94902
+        },
+        "frame_041.png": {
+          "iou": 0.89926,
+          "dice": 0.94696,
+          "precision": 0.97531,
+          "recall": 0.9202
+        },
+        "frame_042.png": {
+          "iou": 0.93013,
+          "dice": 0.9638,
+          "precision": 0.97845,
+          "recall": 0.94958
+        },
+        "frame_043.png": {
+          "iou": 0.93094,
+          "dice": 0.96423,
+          "precision": 0.99658,
+          "recall": 0.93392
+        },
+        "frame_045.png": {
+          "iou": 0.9249,
+          "dice": 0.96098,
+          "precision": 0.95976,
+          "recall": 0.96221
+        },
+        "frame_046.png": {
+          "iou": 0.85028,
+          "dice": 0.91909,
+          "precision": 0.87549,
+          "recall": 0.96725
+        },
+        "frame_047.png": {
+          "iou": 0.89977,
+          "dice": 0.94724,
+          "precision": 0.92621,
+          "recall": 0.96925
+        },
+        "frame_049.png": {
+          "iou": 0.90263,
+          "dice": 0.94882,
+          "precision": 0.93754,
+          "recall": 0.96038
+        },
+        "frame_050.png": {
+          "iou": 0.86438,
+          "dice": 0.92725,
+          "precision": 0.90665,
+          "recall": 0.94882
+        },
+        "frame_051.png": {
+          "iou": 0.90938,
+          "dice": 0.95254,
+          "precision": 0.93793,
+          "recall": 0.96761
+        },
+        "frame_052.png": {
+          "iou": 0.88925,
+          "dice": 0.94138,
+          "precision": 0.92823,
+          "recall": 0.95491
+        },
+        "frame_053.png": {
+          "iou": 0.91305,
+          "dice": 0.95455,
+          "precision": 0.93827,
+          "recall": 0.9714
+        },
+        "frame_054.png": {
+          "iou": 0.86629,
+          "dice": 0.92835,
+          "precision": 0.90014,
+          "recall": 0.95839
+        }
+      }
+    },
+    "O4a_INT8_Static_MinMax_POV24": {
+      "id": "O4a_INT8_Static_MinMax_POV24",
+      "label": "ONNX INT8 Static (MinMax, POV24)",
+      "backend": "ONNX Runtime",
+      "precision": "INT8-Static",
+      "device": "CPU",
+      "calibration": "MinMax (POV24)",
+      "params_M": 3.71,
+      "size_MB": 4.2,
+      "POV_mIoU": 0.88933,
+      "POV_std": 0.04802,
+      "POV_mDice": 0.94072,
+      "frame_038_IoU": 0.94072,
+      "CamVid_mIoU": 0.75598,
+      "CamVid_rep_IoU": 0.82352,
+      "P50_ms": 60.32,
+      "P95_ms": 73.26,
+      "P99_ms": 83.868,
+      "FPS": 16.58,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.93061,
+          "dice": 0.96406,
+          "precision": 0.97264,
+          "recall": 0.95562
+        },
+        "frame_041.png": {
+          "iou": 0.89011,
+          "dice": 0.94186,
+          "precision": 0.96971,
+          "recall": 0.91557
+        },
+        "frame_042.png": {
+          "iou": 0.93938,
+          "dice": 0.96874,
+          "precision": 0.97136,
+          "recall": 0.96614
+        },
+        "frame_043.png": {
+          "iou": 0.94686,
+          "dice": 0.97271,
+          "precision": 0.99422,
+          "recall": 0.95211
+        },
+        "frame_045.png": {
+          "iou": 0.92616,
+          "dice": 0.96166,
+          "precision": 0.95803,
+          "recall": 0.96532
+        },
+        "frame_046.png": {
+          "iou": 0.76588,
+          "dice": 0.86742,
+          "precision": 0.78311,
+          "recall": 0.97207
+        },
+        "frame_047.png": {
+          "iou": 0.91143,
+          "dice": 0.95366,
+          "precision": 0.9312,
+          "recall": 0.97723
+        },
+        "frame_049.png": {
+          "iou": 0.90537,
+          "dice": 0.95033,
+          "precision": 0.93408,
+          "recall": 0.96717
+        },
+        "frame_050.png": {
+          "iou": 0.82935,
+          "dice": 0.90672,
+          "precision": 0.86248,
+          "recall": 0.95574
+        },
+        "frame_051.png": {
+          "iou": 0.88816,
+          "dice": 0.94077,
+          "precision": 0.91136,
+          "recall": 0.97214
+        },
+        "frame_052.png": {
+          "iou": 0.87445,
+          "dice": 0.93302,
+          "precision": 0.91077,
+          "recall": 0.95639
+        },
+        "frame_053.png": {
+          "iou": 0.89881,
+          "dice": 0.94671,
+          "precision": 0.91365,
+          "recall": 0.98226
+        },
+        "frame_054.png": {
+          "iou": 0.85466,
+          "dice": 0.92164,
+          "precision": 0.88384,
+          "recall": 0.96282
+        }
+      }
+    },
+    "O4b_INT8_Static_Entropy_POV24": {
+      "id": "O4b_INT8_Static_Entropy_POV24",
+      "label": "ONNX INT8 Static (Entropy, POV24)",
+      "backend": "ONNX Runtime",
+      "precision": "INT8-Static",
+      "device": "CPU",
+      "calibration": "Entropy (POV24)",
+      "params_M": 3.71,
+      "size_MB": 4.2,
+      "POV_mIoU": 0.88933,
+      "POV_std": 0.04802,
+      "POV_mDice": 0.94072,
+      "frame_038_IoU": 0.94072,
+      "CamVid_mIoU": 0.75598,
+      "CamVid_rep_IoU": 0.82352,
+      "P50_ms": 59.682,
+      "P95_ms": 68.632,
+      "P99_ms": 77.152,
+      "FPS": 16.76,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.93061,
+          "dice": 0.96406,
+          "precision": 0.97264,
+          "recall": 0.95562
+        },
+        "frame_041.png": {
+          "iou": 0.89011,
+          "dice": 0.94186,
+          "precision": 0.96971,
+          "recall": 0.91557
+        },
+        "frame_042.png": {
+          "iou": 0.93938,
+          "dice": 0.96874,
+          "precision": 0.97136,
+          "recall": 0.96614
+        },
+        "frame_043.png": {
+          "iou": 0.94686,
+          "dice": 0.97271,
+          "precision": 0.99422,
+          "recall": 0.95211
+        },
+        "frame_045.png": {
+          "iou": 0.92616,
+          "dice": 0.96166,
+          "precision": 0.95803,
+          "recall": 0.96532
+        },
+        "frame_046.png": {
+          "iou": 0.76588,
+          "dice": 0.86742,
+          "precision": 0.78311,
+          "recall": 0.97207
+        },
+        "frame_047.png": {
+          "iou": 0.91143,
+          "dice": 0.95366,
+          "precision": 0.9312,
+          "recall": 0.97723
+        },
+        "frame_049.png": {
+          "iou": 0.90537,
+          "dice": 0.95033,
+          "precision": 0.93408,
+          "recall": 0.96717
+        },
+        "frame_050.png": {
+          "iou": 0.82935,
+          "dice": 0.90672,
+          "precision": 0.86248,
+          "recall": 0.95574
+        },
+        "frame_051.png": {
+          "iou": 0.88816,
+          "dice": 0.94077,
+          "precision": 0.91136,
+          "recall": 0.97214
+        },
+        "frame_052.png": {
+          "iou": 0.87445,
+          "dice": 0.93302,
+          "precision": 0.91077,
+          "recall": 0.95639
+        },
+        "frame_053.png": {
+          "iou": 0.89881,
+          "dice": 0.94671,
+          "precision": 0.91365,
+          "recall": 0.98226
+        },
+        "frame_054.png": {
+          "iou": 0.85466,
+          "dice": 0.92164,
+          "precision": 0.88384,
+          "recall": 0.96282
+        }
+      }
+    },
+    "O4c_INT8_Static_Percentile_POV24": {
+      "id": "O4c_INT8_Static_Percentile_POV24",
+      "label": "ONNX INT8 Static (Percentile, POV24)",
+      "backend": "ONNX Runtime",
+      "precision": "INT8-Static",
+      "device": "CPU",
+      "calibration": "Percentile 99.99% (POV24)",
+      "params_M": 3.71,
+      "size_MB": 4.2,
+      "POV_mIoU": 0.89191,
+      "POV_std": 0.04473,
+      "POV_mDice": 0.94226,
+      "frame_038_IoU": 0.94104,
+      "CamVid_mIoU": 0.74932,
+      "CamVid_rep_IoU": 0.79919,
+      "P50_ms": 64.022,
+      "P95_ms": 79.205,
+      "P99_ms": 101.691,
+      "FPS": 15.62,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.93086,
+          "dice": 0.96419,
+          "precision": 0.96905,
+          "recall": 0.95939
+        },
+        "frame_041.png": {
+          "iou": 0.90481,
+          "dice": 0.95003,
+          "precision": 0.96741,
+          "recall": 0.93325
+        },
+        "frame_042.png": {
+          "iou": 0.93775,
+          "dice": 0.96788,
+          "precision": 0.97212,
+          "recall": 0.96367
+        },
+        "frame_043.png": {
+          "iou": 0.94668,
+          "dice": 0.97261,
+          "precision": 0.99361,
+          "recall": 0.95247
+        },
+        "frame_045.png": {
+          "iou": 0.93025,
+          "dice": 0.96386,
+          "precision": 0.95912,
+          "recall": 0.96866
+        },
+        "frame_046.png": {
+          "iou": 0.788,
+          "dice": 0.88143,
+          "precision": 0.8042,
+          "recall": 0.97508
+        },
+        "frame_047.png": {
+          "iou": 0.90999,
+          "dice": 0.95287,
+          "precision": 0.93018,
+          "recall": 0.9767
+        },
+        "frame_049.png": {
+          "iou": 0.90726,
+          "dice": 0.95138,
+          "precision": 0.93543,
+          "recall": 0.96787
+        },
+        "frame_050.png": {
+          "iou": 0.82451,
+          "dice": 0.90381,
+          "precision": 0.85627,
+          "recall": 0.95695
+        },
+        "frame_051.png": {
+          "iou": 0.89171,
+          "dice": 0.94275,
+          "precision": 0.91409,
+          "recall": 0.97327
+        },
+        "frame_052.png": {
+          "iou": 0.87158,
+          "dice": 0.93138,
+          "precision": 0.90668,
+          "recall": 0.95747
+        },
+        "frame_053.png": {
+          "iou": 0.89722,
+          "dice": 0.94582,
+          "precision": 0.91381,
+          "recall": 0.98016
+        },
+        "frame_054.png": {
+          "iou": 0.85427,
+          "dice": 0.92141,
+          "precision": 0.88233,
+          "recall": 0.96411
+        }
+      }
+    },
+    "O4d_INT8_Static_MinMax_Mixed48": {
+      "id": "O4d_INT8_Static_MinMax_Mixed48",
+      "label": "ONNX INT8 Static (MinMax, Mixed48)",
+      "backend": "ONNX Runtime",
+      "precision": "INT8-Static",
+      "device": "CPU",
+      "calibration": "MinMax (POV24+CamVid24)",
+      "params_M": 3.71,
+      "size_MB": 4.2,
+      "POV_mIoU": 0.89114,
+      "POV_std": 0.04211,
+      "POV_mDice": 0.9419,
+      "frame_038_IoU": 0.93815,
+      "CamVid_mIoU": 0.75909,
+      "CamVid_rep_IoU": 0.80127,
+      "P50_ms": 61.321,
+      "P95_ms": 72.75,
+      "P99_ms": 74.952,
+      "FPS": 16.31,
+      "pov_per_frame": {
+        "frame_040.png": {
+          "iou": 0.93139,
+          "dice": 0.96448,
+          "precision": 0.97097,
+          "recall": 0.95807
+        },
+        "frame_041.png": {
+          "iou": 0.89611,
+          "dice": 0.94521,
+          "precision": 0.96804,
+          "recall": 0.92344
+        },
+        "frame_042.png": {
+          "iou": 0.93128,
+          "dice": 0.96442,
+          "precision": 0.96762,
+          "recall": 0.96124
+        },
+        "frame_043.png": {
+          "iou": 0.94364,
+          "dice": 0.971,
+          "precision": 0.99348,
+          "recall": 0.94952
+        },
+        "frame_045.png": {
+          "iou": 0.92759,
+          "dice": 0.96243,
+          "precision": 0.96033,
+          "recall": 0.96455
+        },
+        "frame_046.png": {
+          "iou": 0.79587,
+          "dice": 0.88633,
+          "precision": 0.81308,
+          "recall": 0.97409
+        },
+        "frame_047.png": {
+          "iou": 0.91195,
+          "dice": 0.95395,
+          "precision": 0.9326,
+          "recall": 0.9763
+        },
+        "frame_049.png": {
+          "iou": 0.90298,
+          "dice": 0.94901,
+          "precision": 0.93226,
+          "recall": 0.96638
+        },
+        "frame_050.png": {
+          "iou": 0.82563,
+          "dice": 0.90449,
+          "precision": 0.85442,
+          "recall": 0.96079
+        },
+        "frame_051.png": {
+          "iou": 0.88979,
+          "dice": 0.94168,
+          "precision": 0.91325,
+          "recall": 0.97194
+        },
+        "frame_052.png": {
+          "iou": 0.87574,
+          "dice": 0.93375,
+          "precision": 0.91206,
+          "recall": 0.9565
+        },
+        "frame_053.png": {
+          "iou": 0.8998,
+          "dice": 0.94725,
+          "precision": 0.91689,
+          "recall": 0.9797
+        },
+        "frame_054.png": {
+          "iou": 0.85299,
+          "dice": 0.92066,
+          "precision": 0.88324,
+          "recall": 0.9614
+        }
+      }
+    }
+  },
+  "thread_sweep": {
+    "1": {
+      "ONNX_FP32": {
+        "P50_ms": 172.64,
+        "P95_ms": 218.852,
+        "P99_ms": 245.382,
+        "mean_ms": 175.903,
+        "FPS": 5.79
+      },
+      "ONNX_INT8_Dynamic": {
+        "P50_ms": 229.825,
+        "P95_ms": 261.758,
+        "P99_ms": 279.739,
+        "mean_ms": 223.872,
+        "FPS": 4.35
+      },
+      "ONNX_INT8_Static_Best": {
+        "P50_ms": 126.918,
+        "P95_ms": 143.023,
+        "P99_ms": 153.366,
+        "mean_ms": 125.556,
+        "FPS": 7.88
+      }
+    },
+    "2": {
+      "ONNX_FP32": {
+        "P50_ms": 113.858,
+        "P95_ms": 145.365,
+        "P99_ms": 166.494,
+        "mean_ms": 117.013,
+        "FPS": 8.78
+      },
+      "ONNX_INT8_Dynamic": {
+        "P50_ms": 117.801,
+        "P95_ms": 147.903,
+        "P99_ms": 165.724,
+        "mean_ms": 117.359,
+        "FPS": 8.49
+      },
+      "ONNX_INT8_Static_Best": {
+        "P50_ms": 86.912,
+        "P95_ms": 107.73,
+        "P99_ms": 116.637,
+        "mean_ms": 88.359,
+        "FPS": 11.51
+      }
+    },
+    "4": {
+      "ONNX_FP32": {
+        "P50_ms": 94.776,
+        "P95_ms": 110.406,
+        "P99_ms": 129.671,
+        "mean_ms": 94.639,
+        "FPS": 10.55
+      },
+      "ONNX_INT8_Dynamic": {
+        "P50_ms": 79.144,
+        "P95_ms": 86.404,
+        "P99_ms": 92.469,
+        "mean_ms": 78.084,
+        "FPS": 12.64
+      },
+      "ONNX_INT8_Static_Best": {
+        "P50_ms": 63.929,
+        "P95_ms": 72.555,
+        "P99_ms": 73.869,
+        "mean_ms": 64.487,
+        "FPS": 15.64
+      }
+    },
+    "8": {
+      "ONNX_FP32": {
+        "P50_ms": 72.202,
+        "P95_ms": 97.189,
+        "P99_ms": 113.564,
+        "mean_ms": 76.319,
+        "FPS": 13.85
+      },
+      "ONNX_INT8_Dynamic": {
+        "P50_ms": 67.381,
+        "P95_ms": 75.403,
+        "P99_ms": 76.334,
+        "mean_ms": 67.469,
+        "FPS": 14.84
+      },
+      "ONNX_INT8_Static_Best": {
+        "P50_ms": 64.127,
+        "P95_ms": 73.875,
+        "P99_ms": 75.645,
+        "mean_ms": 64.837,
+        "FPS": 15.59
+      }
+    }
+  }
+}

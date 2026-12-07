@@ -17,11 +17,17 @@ output/*.png
 !output/figures/
 !output/figures/*.png
 
-# Lab 3 large datasets, model weights, and per-frame overlays
+# Lab 3 large datasets, model weights, overlays, and rendered demo videos
 lab3_neural_cv/data/
 lab3_neural_cv/checkpoints/
 lab3_neural_cv/output/pov_overlays/
 lab3_neural_cv/output/camvid_overlays/
+lab3_neural_cv/output/*.mp4
+
+# Lab 4 exported ONNX/PT binaries, temporary masks, and rendered demo videos
+lab4_optimization/models/
+lab4_optimization/output/vis_masks/
+lab4_optimization/output/*.mp4
 __pycache__/
 *.pyc
 

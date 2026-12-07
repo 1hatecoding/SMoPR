@@ -4,6 +4,7 @@
 > - **Lab 1 (this directory):** Road Surface Segmentation (`M1` RGB K-Means, `M2` 6D Lab+XY+Texture K-Means++, `M3` SLIC Superpixels + Mahalanobis RAG Region Growing) — `0.8805 mIoU` (`0.8621` Test, Pure C++17).
 > - **Lab 2 ([`lab2_sequences/`](lab2_sequences/)):** Driver Road-Attention Sequence Labeling (`671` timesteps @ `5 FPS`, `M1` Gaussian NB, `M2` Causal Window Softmax + Median, `M3` Gaussian HMM + Viterbi / Causal Forward / Full-Cov Cholesky) — `0.8625` Test Macro-F1, `90.84%` Acc, `1.000` Edit Score (Pure C++17).
 > - **Lab 3 ([`lab3_neural_cv/`](lab3_neural_cv/)):** Modern Neural CV & Few-Shot Domain Adaptation (`CamVid` 701 frames → `Mountain-POV-Road-43`, Custom **Res-Attention U-Net + ASPP** vs **SegFormer-B0 Vision Transformer**) — `0.9198` CamVid Test mIoU, **`0.9019`** POV Test mIoU, fixes Lab 1's `frame_038` failure (`0.681 -> 0.940` IoU, PyTorch on RTX 3060).
+> - **Lab 4 ([`lab4_optimization/`](lab4_optimization/)):** Post-Training Optimization & Hardware Acceleration of `SegFormer-B0 (A3)` — ONNX Runtime (`FP32` / `FP16` / `INT8 Dynamic` / `INT8 Static QDQ` across `MinMax`, `Entropy`, `Percentile`, and `Mixed48` calibration), **`3.40×` compression (`14.25 → 4.20 MB`)**, **`1.93×` CPU speedup (`115.0 → 59.7 ms`, `2.5×` lower P99 tail latency)**, `70–77 FPS` on RTX 3060, and Pareto Frontier analysis.
 
 From-scratch implementation and comparative evaluation of classical clustering and superpixel segmentation algorithms for binary road asphalt segmentation on first-person (POV) mountain-road driving footage.
 
